@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rosa-suave: #f7c5d5;
+      --rosa-medio: #f0a0bb;
+      --rosa-claro: #fce8f0;
+      --azul-pastel: #b8d8f0;
+      --azul-claro: #d6ecfb;
+      --beige: #f5ede3;
+      --morado-claro: #d9bfee;
+      --morado-hover: #c9a8e4;
+      --negro: #1a1a1a;
+      --gris: #555;
+      --blanco: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--beige);
+      color: var(--negro);
+    }
+
+    /* ─── PORTADA ─── */
+    .portada {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--rosa-suave) 0%, var(--azul-pastel) 40%, var(--rosa-claro) 70%, var(--azul-claro) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decoraciones de fondo */
+    .portada::before {
+      content: '';
+      position: absolute;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.35) 0%, transparent 70%);
+      top: -100px; left: -100px;
+      pointer-events: none;
+    }
+    .portada::after {
+      content: '';
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,216,240,0.4) 0%, transparent 70%);
+      bottom: -80px; right: -60px;
+      pointer-events: none;
+    }
+
+    .portada-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: fadeUp .9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .label-portafolio {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #8a6a7a;
+      background: rgba(255,255,255,0.55);
+      padding: 5px 18px;
+      border-radius: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .titulo-grande {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #4a2a3a;
+      text-shadow: 0 4px 20px rgba(240,160,187,0.4);
+      letter-spacing: -0.02em;
+    }
+
+    .titulo-grande span {
+      color: #5b7fa8;
+    }
+
+    .especialidad-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-weight: 300;
+      color: #5b7fa8;
+      letter-spacing: 0.06em;
+      background: rgba(255,255,255,0.5);
+      padding: 6px 24px;
+      border-radius: 30px;
+      border: 1px solid rgba(91,127,168,0.25);
+      backdrop-filter: blur(4px);
+      margin-top: 4px;
+    }
+
+    .autor {
+      font-size: 0.92rem;
+      color: #6a4a5a;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      margin-top: 8px;
+    }
+
+    /* Redes sociales */
+    .redes {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .red-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 40px;
+      padding: 10px 22px;
+      text-decoration: none;
+      color: var(--negro);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all .25s ease;
+      box-shadow: 0 4px 16px rgba(200,160,180,0.2);
+    }
+
+    .red-card:hover {
+      background: rgba(255,255,255,0.85);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200,160,180,0.35);
+    }
+
+    .red-card svg {
+      width: 20px; height: 20px;
+      flex-shrink: 0;
+    }
+
+    .red-card .handle {
+      color: #8a6a7a;
+      font-size: 0.78rem;
+    }
+
+    /* ─── SECCIÓN DE TAREAS ─── */
+    .contenedor-tareas {
+      background: var(--beige);
+      padding: 64px 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: #4a2a3a;
+      font-weight: 700;
+    }
+
+    .section-title p {
+      color: #8a6a7a;
+      font-size: 0.9rem;
+      margin-top: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .decorline {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--rosa-medio), var(--azul-pastel));
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    /* Grid de cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--morado-claro);
+      border-radius: 20px;
+      padding: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      box-shadow: 0 4px 20px rgba(180,140,220,0.18);
+      transition: transform .25s ease, box-shadow .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(180,140,220,0.3);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 160px;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-body {
+      padding: 16px 22px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+    }
+
+    .card-btn-wrap {
+      padding: 0 22px;
+      margin-top: 14px;
+    }
+
+    .card-num {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      color: #7a5a9a;
+      text-transform: uppercase;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--negro);
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: #3a2a4a;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .btn-ver {
+      display: inline-block;
+      background: linear-gradient(135deg, #b08ad8, #9b6bcc);
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 9px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      text-decoration: none;
+      align-self: flex-start;
+      transition: background .2s ease, transform .15s ease;
+      box-shadow: 0 3px 12px rgba(155,107,204,0.3);
+    }
+
+    .btn-ver:hover {
+      background: linear-gradient(135deg, #a07acc, #8a5bbf);
+      transform: scale(1.03);
+    }
+
+    /* ─── PIE DE PÁGINA ─── */
+    footer {
+      background: linear-gradient(135deg, #4a2a3a 0%, #3a5070 100%);
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    .footer-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer-inner .escuela {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--rosa-suave);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-inner .footer-esp {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--azul-pastel);
+    }
+
+    .footer-inner .footer-autor {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 4px;
+    }
+
+    .footer-divider {
+      width: 40px; height: 2px;
+      background: linear-gradient(90deg, var(--rosa-medio), var(--azul-pastel));
+      border-radius: 2px;
+      margin: 6px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════ PORTADA ══════ -->
+  <section class="portada">
+    <div class="portada-inner">
+
+      <span class="label-portafolio">Portafolio</span>
+
+      <h1 class="titulo-grande">Cultura <span>Digital</span> 2</h1>
+
+      <div class="especialidad-tag">Inteligencia Artificial</div>
+
+      <p class="autor">by &nbsp;<strong>Sophia Castro</strong></p>
+
+      <!-- Redes sociales -->
+      <div class="redes">
+
+        <a target="_black"href="https://www.tiktok.com/bluueeii" class="red-card">
+          <!-- TikTok icon -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.73a4.85 4.85 0 0 1-1.01-.04z" fill="#4a2a3a"/>
+          </svg>
+          <div>
+            <div>TikTok</div>
+            <div class="handle">@bluueeii</div>
+          </div>
+        </a>
+
+        <a target="_black"href="https://www.instagram.com/sphh_pp" class="red-card">
+          <!-- Instagram icon -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="#4a2a3a" stroke-width="2" fill="none"/>
+            <circle cx="12" cy="12" r="4.5" stroke="#4a2a3a" stroke-width="2" fill="none"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="#4a2a3a"/>
+          </svg>
+          <div>
+            <div>Instagram</div>
+            <div class="handle">@sophia.castro</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ TAREAS ══════ -->
+  <main class="contenedor-tareas">
+    <div class="section-title">
+      <h2>Mis Tareas</h2>
+      <p>Cultura Digital 2 &mdash; Inteligencia Artificial</p>
+      <div class="decorline"></div>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Tarea 01 – Introducción a la IA -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="imagenes/TIM-BERNERS-LEE-creador-WWW.jpg" width="100%" height="">
+        </div>
+        <div class="card-body">
+          <span class="card-num">Tarea 01</span>
+          <h3>El padre del internet</h3>
+          <p>Tim Berners lee es considerado el padre del internert, creador de la WWW.</p>
+        </div>
+        <div class="card-btn-wrap"><a href="tarea1.html.html" class="btn-ver">Ver tarea</a></div>
+      </div>
+
+      <!-- Tarea 02 – Machine Learning -->
+      <div class="card">
+        <div class="card-img-wrap">
+       <img src="imagenes/mejores-lenguajes-de-programacion-2018.jpg" width="100%" height=""> 
+        </div>
+        <div class="card-body">
+          <span class="card-num">Tarea 02</span>
+          <h3>Lenguajes de diseño y programación</h3>
+          <p>Existen diferentes lenguajes,cada uno con un enfonque especifico, existen lenguajes de diseño y maquetación y lenguajes de progrmación.</p>
+        </div>
+        <div class="card-btn-wrap"><a href="tarea2.html.html" class="btn-ver">Ver tarea</a></div>
+      </div>
+
+      <!-- Tarea 03 – Redes Neuronales -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="imagenes/html5-cover.jpg" width="100%" height=""> 
+        </div>
+        <div class="card-body">
+          <span class="card-num">Tarea 03</span>
+          <h3>Guia para aprender html5</h3>
+          <p>Es el lenguaje fundamental de la web. Con él defines la estructura y el significado de cada elemento de una página.</p>
+        </div>
+        <div class="card-btn-wrap"><a href="tarea3.html.html" class="btn-ver">Ver tarea</a></div>
+      </div>
+
+      <!-- Tarea 04 – Ética en la IA -->
+      <div class="card">
+        <div class="card-img-wrap">
+           <img src="imagenes/Curso-gratuito-de-CSS3-curso-online-con-certificado-internacional.jpg" width="100%" height="">   
+        </div>
+        <div class="card-body">
+          <span class="card-num">Tarea 04</span>
+          <h3>Guia para aprender CCS3</h3>
+          <p>lenguaje que le da estilo, color, tipografía, animaciones y estructura visual a las páginas HTML.</p>
+        </div>
+        <div class="card-btn-wrap"><a href="tarea4.html.html" class="btn-ver">Ver tarea</a></div>
+      </div>
+
+      <!-- Tarea 05 – IA Generativa -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="imagenes/2023-01-24-CSS-vs-HTML5.jpg" width="100%" height="">
+           </div>
+        <div class="card-body">
+          <span class="card-num">Tarea 05</span>
+          <h3>Practica con HTML y CSS</h3>
+          <p>En esta práctica se hace el uso de la estructura básica de HTML y CSS, para familiarizarse con la escritura de codigos .</p>
+        </div>
+        <div class="card-btn-wrap"><a href="file:///C:/Users/kokoBongo/Downloads/practicaHTML/index.html" class="btn-ver">Ver tarea</a></div>
+      </div>
+
+      <!-- Tarea 06 –  -->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="imagenes/descarga.jpg" width="100%" height="">
+        </div>
+        <div class="card-body">
+          <span class="card-num">Tarea 06</span>
+          <h3>Conceptos generales de Python</h3>
+          <p>Un lenguaje de programacion de alto nivel,intepretado y multiparadigma, conocido r su sintexis claro y legible por lo que es ideal paa principiantes.</p>
+        </div>
+        <div class="card-btn-wrap"><a href="tarea6_cultura_digital.html" class="btn-ver">Ver tarea</a></div>
+
+      </div>
+
+      <!-- Tarea 07 –-->
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="imagenes/arduino.jpg" width="100%" height="">
+        </div>
+        <div class="card-body">
+          <span class="card-num">Tarea 07</span>
+          <h3>Componentes de Arduino</h3>
+          <p>Explora los sensores, actuadores y hardware compatible con la plataforma Arduino para construir proyectos electrónicos increíbles.
+
+.</p>
+        </div>
+        <div class="card-btn-wrap"><a href="arduino_componentes.html" class="btn-ver">Ver tarea</a></div>
+      </div>
+
+  </main>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer>
+    <div class="footer-inner">
+      <span class="escuela">Centro de Bachillerato Tecnológico Industrial y de Servicios No. 144</span>
+      <div class="footer-divider"></div>
+      <span class="footer-esp">Especialidad: Inteligencia Artificial</span>
+      <span class="footer-autor">Profesor: &nbsp;<strong>Jordy Chirino Balcázar</strong></span>
+      <span class="footer-autor">Creado por &nbsp;<strong>Sophia Castro</strong></span>
+    </div>
+  </footer>
+
+</body>
+</html>
